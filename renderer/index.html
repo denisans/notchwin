@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'" />
+    <title>notchwin</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="notch" class="closed">
+      <!-- closed: small pill with the Pomodoro ring (left) and the mascot (right) -->
+      <div class="closed-row">
+        <div class="ear left"><canvas id="ring-mini" width="22" height="22"></canvas></div>
+        <div class="gap"></div>
+        <div class="ear right"><canvas id="mascot-mini"></canvas></div>
+      </div>
+
+      <!-- open -->
+      <div class="open-view">
+        <header>
+          <nav id="tabs"></nav>
+          <div class="header-right">
+            <span id="battery-text"></span>
+            <span id="battery-icon" class="battery"><span class="fill"></span></span>
+          </div>
+        </header>
+        <main id="content"></main>
+      </div>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

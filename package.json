@@ -1,0 +1,38 @@
+{
+  "name": "notchwin",
+  "productName": "notchwin",
+  "version": "0.1.0",
+  "description": "A Dynamic-Island-style notch for Windows: system stats, Claude Code activity, a pixel mascot, Pomodoro, a mini game and clipboard history.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable",
+    "dist:dir": "electron-builder --win dir"
+  },
+  "dependencies": {
+    "systeminformation": "^5.33.32"
+  },
+  "devDependencies": {
+    "electron": "^45.6.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "dev.notchwin.app",
+    "productName": "notchwin",
+    "files": ["src/**", "renderer/**", "assets/**", "package.json"],
+    "directories": { "output": "dist" },
+    "win": {
+      "icon": "assets/icon.png",
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "notchwin-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "notchwin-${version}-portable.${ext}"
+    }
+  }
+}

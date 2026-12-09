@@ -1,0 +1,217 @@
+:root {
+  --bg: #000;
+  --card: #141414;
+  --card-border: rgba(255, 255, 255, 0.07);
+  --text: #fff;
+  --muted: #8e8e93;
+  --accent: rgb(125, 227, 166);
+  --warning: rgb(255, 204, 77);
+  --critical: rgb(255, 107, 97);
+  --amber: rgb(255, 158, 51);
+  --up: rgb(115, 166, 255);
+  --radius: 14px;
+  --gap: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+/* ---------- the notch ---------- */
+
+#notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg);
+  overflow: hidden;
+  transition: width 0.35s cubic-bezier(0.3, 1.25, 0.5, 1), height 0.35s cubic-bezier(0.3, 1.25, 0.5, 1),
+    border-radius 0.3s ease, box-shadow 0.3s ease;
+}
+
+#notch.closed {
+  width: 236px;
+  height: 34px;
+  border-radius: 0 0 14px 14px;
+}
+
+#notch.open {
+  width: 660px;
+  height: 222px;
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+#notch.hidden-pill { width: 150px; }
+
+.closed-row {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px;
+  transition: opacity 0.2s ease;
+}
+#notch.open .closed-row { opacity: 0; pointer-events: none; position: absolute; }
+.closed-row .gap { flex: 1; }
+.ear { width: 30px; height: 26px; display: flex; align-items: center; justify-content: center; }
+#mascot-mini { width: 32px; height: 26px; }
+
+/* Claude is waiting on you: the edge breathes orange */
+#notch.needs-you::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px var(--amber);
+  animation: breathe 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes breathe { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+.open-view {
+  opacity: 0;
+  pointer-events: none;
+  padding: 6px 14px 12px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.2s ease 0.05s;
+}
+#notch.open .open-view { opacity: 1; pointer-events: auto; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  flex-shrink: 0;
+}
+nav { display: flex; gap: 2px; }
+nav button {
+  width: 38px;
+  height: 26px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+nav button:hover { color: #ddd; }
+nav button.active { background: rgba(255, 255, 255, 0.12); color: #fff; }
+nav svg { width: 16px; height: 16px; }
+
+.header-right { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
+.battery {
+  width: 26px; height: 13px; border: 1.5px solid #fff; border-radius: 4px; position: relative; padding: 1.5px;
+}
+.battery::after { content: ''; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px; background: #fff; border-radius: 0 2px 2px 0; }
+.battery .fill { display: block; height: 100%; background: #fff; border-radius: 1.5px; }
+.battery.charging .fill { background: var(--accent); }
+
+main#content { flex: 1; min-height: 0; padding-top: 8px; }
+
+/* ---------- cards ---------- */
+
+.row { display: flex; gap: var(--gap); height: 100%; }
+.col { display: flex; flex-direction: column; gap: var(--gap); flex: 1; min-width: 0; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.card-header {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.09em; color: var(--muted); text-transform: uppercase;
+}
+.card-header svg { width: 11px; height: 11px; }
+.card-header .trail { margin-left: auto; letter-spacing: 0; text-transform: none; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.big { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.huge { font-size: 36px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.muted { color: var(--muted); }
+.small { font-size: 10px; font-weight: 500; }
+.gauge { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.gauge > div { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s ease; }
+.spacer { flex: 1; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin-top: 6px; }
+.grid2 .k { font-size: 10px; color: var(--muted); }
+.grid2 .v { font-size: 13px; font-weight: 700; }
+canvas.spark { width: 100%; height: 26px; display: block; }
+
+.pill-button {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 700;
+  background: var(--accent); color: #000;
+}
+.pill-button.secondary { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.pill-button:disabled { opacity: 0.4; cursor: default; }
+
+/* Claude cards */
+.session { cursor: default; transition: background 0.15s ease, transform 0.15s ease; }
+.session.clickable { cursor: pointer; }
+.session.clickable:hover { background: #1b1b1b; transform: scale(1.012); }
+.session.needs-you { border-color: rgba(255, 158, 51, 0.85); }
+.status { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; letter-spacing: 0.09em; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(142, 142, 147, 0.6); position: relative; }
+.dot.live::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid currentColor;
+  animation: ping 1.2s ease-out infinite;
+}
+@keyframes ping { from { transform: scale(1); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+.title2 { font-size: 12.5px; font-weight: 600; margin-top: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.empty { display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 12px; font-weight: 500; height: 100%; }
+
+/* Clip tab */
+.list { overflow-y: auto; flex: 1; margin-top: 6px; display: flex; flex-direction: column; gap: 2px; }
+.list::-webkit-scrollbar { width: 0; }
+.clip {
+  display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03); font-size: 11px; font-weight: 500; cursor: pointer;
+}
+.clip:hover { background: rgba(255, 255, 255, 0.08); }
+.clip .text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clip .x { opacity: 0; color: var(--muted); font-size: 10px; }
+.clip:hover .x { opacity: 1; }
+.clip .ok { color: var(--accent); font-size: 10px; font-weight: 700; }
+.todo { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; padding: 1px 0; }
+.todo.done .text { color: var(--muted); text-decoration: line-through; }
+.todo .check { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--muted); flex-shrink: 0; }
+.todo.done .check { background: var(--accent); border-color: var(--accent); }
+.todo .text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.todo .x { opacity: 0; color: var(--muted); font-size: 10px; }
+.todo:hover .x { opacity: 1; }
+input.add {
+  width: 100%; background: rgba(255, 255, 255, 0.06); border: none; outline: none; border-radius: 6px;
+  color: #fff; font: inherit; font-size: 11px; padding: 5px 7px; margin-top: 6px; user-select: text;
+}
+.link { font-size: 10px; font-weight: 600; color: var(--muted); }
+.link:hover { color: #fff; }
+
+/* Focus tab */
+.focus-row { display: flex; align-items: center; gap: 16px; height: 100%; }
+.ring-wrap { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
+.ring-wrap .center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring-wrap .time { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ring-wrap .phase { font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; }
+.rounds { display: flex; align-items: center; gap: 5px; margin: 7px 0 9px; }
+.rounds .r { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.15); }
+.buttons { display: flex; gap: 8px; }
+
+/* Play tab */
+.game-card { padding: 0; overflow: hidden; height: 100%; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
