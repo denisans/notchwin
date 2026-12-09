@@ -65,6 +65,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .closed-row .gap { flex: 1; }
 .ear { width: 30px; height: 26px; display: flex; align-items: center; justify-content: center; }
 #mascot-mini { width: 32px; height: 26px; }
+#ring-mini { width: 22px; height: 22px; }
 
 /* Claude is waiting on you: the edge breathes orange */
 #notch.needs-you::after {

@@ -8,7 +8,8 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis portable",
-    "dist:dir": "electron-builder --win dir"
+    "dist:dir": "electron-builder --win dir",
+    "screenshots": "node scripts/screenshots.js"
   },
   "dependencies": {
     "systeminformation": "^5.33.32"
@@ -20,11 +21,22 @@
   "build": {
     "appId": "dev.notchwin.app",
     "productName": "notchwin",
-    "files": ["src/**", "renderer/**", "assets/**", "package.json"],
-    "directories": { "output": "dist" },
+    "files": [
+      "src/**",
+      "!src/dev/**",
+      "renderer/**",
+      "assets/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
     "win": {
       "icon": "assets/icon.png",
-      "target": ["nsis", "portable"]
+      "target": [
+        "nsis",
+        "portable"
+      ]
     },
     "nsis": {
       "oneClick": false,

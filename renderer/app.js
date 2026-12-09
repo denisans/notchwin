@@ -184,6 +184,9 @@ function mascotTooltip() {
 
 // ---------- wiring ----------
 
+// Used by the screenshot script (src/dev/screenshots.js).
+window.__notch = { open, close, selectTab, react: (mood, ms) => model.react(mood, ms) };
+
 async function init() {
   const settings = await window.notch.getSettings();
   set('settings', settings);

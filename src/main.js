@@ -62,8 +62,8 @@ function createWindow() {
   win.setAlwaysOnTop(true, 'screen-saver');
   win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: false });
   win.setIgnoreMouseEvents(true, { forward: true });
-  if (process.env.NOTCHWIN_SNAPSHOT) {
-    win.webContents.on('console-message', (e) => console.log(`[renderer] ${e.level}: ${e.message} (${e.sourceId}:${e.lineNumber})`));
+  if (process.env.NOTCHWIN_SCREENSHOTS) {
+    win.webContents.on('console-message', (e) => console.log(`[renderer] ${e.level}: ${e.message}`));
   }
   win.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
   // Show right away (inactive): a hidden window may not render, which delays the first frame.
@@ -151,7 +151,7 @@ function registerIpc() {
 
   ipcMain.on('stats:detailed', (_e, on) => stats.setDetailed(on));
   ipcMain.handle('speedtest:run', () => speedtest.run((p) => send('speedtest', p)));
-  ipcMain.handle('speedtest:last', () => speedtest.last());
+  ipcMain.handle('speedtest:last', () => (process.env.NOTCHWIN_SCREENSHOTS ? require('./dev/screenshots').demo.speed : speedtest.last()));
 
   ipcMain.on('claude:open', (_e, session) => claude.open(session, shell));
   ipcMain.on('claude:open-app', () => claude.openApp(shell));
@@ -159,7 +159,7 @@ function registerIpc() {
   ipcMain.on('clip:copy', (_e, id) => clipboardHistory.copy(id));
   ipcMain.on('clip:remove', (_e, id) => clipboardHistory.remove(id));
   ipcMain.on('clip:clear', () => clipboardHistory.clear());
-  ipcMain.handle('clip:items', () => clipboardHistory.items());
+  ipcMain.handle('clip:items', () => (process.env.NOTCHWIN_SCREENSHOTS ? require('./dev/screenshots').demo.clips : clipboardHistory.items()));
 }
 
 app.whenReady().then(() => {
@@ -171,6 +171,13 @@ app.whenReady().then(() => {
   tray.setToolTip('notchwin');
   buildTrayMenu();
 
+  // Development aid: NOTCHWIN_SCREENSHOTS=<folder> feeds sample data (no real files are read)
+  // and saves the README screenshots, then quits. See src/dev/screenshots.js.
+  if (process.env.NOTCHWIN_SCREENSHOTS) {
+    require('./dev/screenshots').run({ app, win, send, dir: process.env.NOTCHWIN_SCREENSHOTS });
+    return;
+  }
+
   stats.start((s) => send('stats', s));
   claude.start((s) => send('claude', s));
   speedtest.init(app.getPath('userData'));
@@ -181,39 +188,7 @@ app.whenReady().then(() => {
   powerMonitor.on('unlock-screen', () => send('event', 'wake'));
   powerMonitor.on('on-ac', () => send('event', 'plugged'));
 
-  if (process.env.NOTCHWIN_SNAPSHOT) snapshot(process.env.NOTCHWIN_SNAPSHOT);
 }).catch((err) => console.error('[main] startup failed', err));
-
-// Development aid: NOTCHWIN_SNAPSHOT=<folder> saves a PNG of the closed pill and of every tab, then quits.
-async function snapshot(dir) {
-  const fs = require('fs');
-  fs.mkdirSync(dir, { recursive: true });
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  win.webContents.on('render-process-gone', (_e, d) => console.log('[renderer gone]', d.reason));
-  const shoot = async (name) => {
-    console.log('[snapshot] capture', name, 'visible:', win.isVisible());
-    const image = await win.webContents.capturePage();
-    console.log('[snapshot] got', name, image.getSize());
-    fs.writeFileSync(path.join(dir, `${name}.png`), image.toPNG());
-  };
-  if (!win.isVisible()) win.showInactive();
-  await wait(5000);
-  console.log('[snapshot] mascot', await win.webContents.executeJavaScript(
-    `(() => { const c = document.querySelector('#mascot-mini'); const r = c.getBoundingClientRect();
-      return JSON.stringify({ w: c.width, h: c.height, css: [r.width, r.height, r.left, r.top], vis: c.style.visibility,
-        hidden: document.hidden, data: c.toDataURL().length }); })()`));
-  await shoot('closed');
-  for (const tab of (process.env.NOTCHWIN_TABS || 'stats,claude,focus,game,clip').split(',')) {
-    console.log('[snapshot]', tab);
-    await win.webContents.executeJavaScript(
-      `window.__pinned = true; document.querySelector('#notch').dispatchEvent(new MouseEvent('click'));` +
-        `setTimeout(() => document.querySelector('[data-tab="${tab}"]')?.click(), 400);`,
-    );
-    await wait(tab === 'stats' ? 4000 : 1500);
-    await shoot(tab);
-  }
-  app.quit();
-}
 
 app.on('second-instance', () => {
   if (win) win.showInactive();

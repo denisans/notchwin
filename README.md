@@ -1,68 +1,137 @@
-# notchwin
+<p align="center">
+  <img src="assets/icon.png" width="96" alt="notchwin icon" />
+</p>
 
-A Dynamic-Island-style notch for Windows. A small black pill sits at the top centre of your
-screen; hover it and it opens into a panel with tabs. A tiny pixel critter lives in the pill
-and reacts to what your PC (and Claude Code) is doing.
+<h1 align="center">notchwin</h1>
 
-Sister project of a macOS notch app; this is the Windows port, built with Electron.
+<p align="center">
+  A Dynamic-Island-style notch for Windows, with a pixel critter that keeps an eye on Claude Code for you.<br />
+  <a href="README.id.md">Bahasa Indonesia</a> ·
+  <a href="https://github.com/denisans/notchwin/releases/latest">Download</a>
+</p>
 
-## Features
+<p align="center">
+  <img src="docs/screenshots/tab-stats.png" width="680" alt="notchwin open on the Stats tab" />
+</p>
 
-| Tab | What it shows |
+Windows has no notch, so notchwin adds one: a small black pill floats at the top centre of
+your screen. Hover it and it opens into a panel with tabs. Everywhere else your clicks go
+straight through to the apps underneath.
+
+## The pill
+
+The closed pill stays out of your way and still tells you what's going on.
+
+| | |
 | --- | --- |
-| **Stats** | Battery (percent, time left, health, cycles), CPU, GPU, RAM, disk, live network speed and an on-demand **speed test** (Cloudflare) |
-| **Claude** | Your newest Claude Code sessions: running / waiting on you / idle, model, and how much of the context window is left. Click a card to open a Claude desktop session |
-| **Focus** | Pomodoro timer (25/5, long break every 4 rounds). Keeps counting if you quit the app |
-| **Play** | *Claude Run*: jump over bugs (click, space or ↑) |
-| **Clip** | Last 10 copied texts (click to copy again) and a quick to-do list |
+| <img src="docs/screenshots/pill-idle.png" width="280" /> | **Idle.** The critter hangs out on the right, blinks and looks at your cursor. |
+| <img src="docs/screenshots/pill-working.png" width="280" /> | **Claude Code is working.** It types away, with "thinking" dots. |
+| <img src="docs/screenshots/pill-needs-you.png" width="280" /> | **Claude needs you.** It raises its hand and the pill's edge pulses orange when a session is waiting for your permission or answer. |
+| <img src="docs/screenshots/pill-focus.png" width="280" /> | **Pomodoro running.** A countdown ring (minutes left) on the left, and the critter reads a book. |
 
-**The mascot** (right side of the closed pill):
+## Tabs
 
-- types while Claude Code works, celebrates when it finishes, raises its hand when Claude is waiting for your permission or answer (the pill edge also pulses orange), gets "stuffed" when a session's context is almost full
-- reads a book during a Pomodoro focus round, sweats when the CPU is busy, gets tired on low battery, falls asleep when nothing happens
-- waves when you come back, smiles when you plug in the charger, giggles when you wiggle the cursor next to it
-- eyes follow your cursor, coffee in the morning, yawns late at night, Santa hat in December
-- earns XP (Claude tasks, Pomodoro rounds, game records) and unlocks a bow tie (Lv 3), shades (Lv 5) and a crown (Lv 10)
+### Stats
 
-The Pomodoro countdown ring shows on the left side of the pill while a timer is active.
+<img src="docs/screenshots/tab-stats.png" width="680" alt="Stats tab" />
+
+- **Battery**: percent, charging state, time left, health and charge cycles
+- **CPU / GPU**: load with a 60-second graph (GPU load comes from Windows' GPU Engine counters)
+- **RAM / Disk**: memory in use and free space on C:
+- **Net**: live download / upload, plus a **speed test** button (Cloudflare servers, about 15 s, runs only when you click it)
+
+### Claude
+
+<img src="docs/screenshots/tab-claude.png" width="680" alt="Claude tab" />
+
+Your three newest Claude Code sessions: **running**, **needs you** or **idle**, the model, the
+project, and how much of the context window is left. The 200K / 1M limit follows your Claude Code
+settings. Click a card to jump into that session in the Claude desktop app.
+
+### Focus
+
+<img src="docs/screenshots/tab-focus.png" width="680" alt="Focus tab" />
+
+A Pomodoro timer: 25 minutes of focus, 5-minute breaks, a 15-minute break after every fourth
+round, and a count of today's rounds. A finished focus round starts its break by itself. It keeps
+counting even if you quit notchwin.
+
+### Play
+
+<img src="docs/screenshots/tab-game.png" width="680" alt="Claude Run mini game" />
+
+**Claude Run**: jump over the bugs with a click, <kbd>Space</kbd> or <kbd>↑</kbd>. It speeds up
+the longer you last; stacked and flying bugs show up later. Your best score is kept.
+
+### Clip
+
+<img src="docs/screenshots/tab-clip.png" width="680" alt="Clipboard history and to-do" />
+
+The last 10 texts you copied (click one to copy it again) and a quick to-do list.
+
+## The critter
+
+<img src="docs/screenshots/mascot-moods.png" width="680" alt="Mascot moods" />
+
+| When | It… |
+| --- | --- |
+| Claude Code is working | types, with thinking dots |
+| Claude finishes | jumps and sparkles |
+| Claude waits for you | raises its hand with a "?" |
+| A session's context is almost full | looks stuffed, with a full red gauge |
+| A Pomodoro focus round runs | reads a book |
+| The CPU is busy | sweats and turns red |
+| Battery is at 15% or less | looks tired and pale |
+| You plug in the charger | hops with little hearts |
+| Your PC wakes up | waves hello |
+| You wiggle the cursor next to it | giggles and blushes |
+| Nothing happens for a while | falls asleep |
+
+It also follows your cursor with its eyes, holds a coffee in the morning, yawns late at night
+and wears a Santa hat in December.
+
+**Levels.** It earns XP when Claude finishes a task (+2), for every Pomodoro focus round (+5) and
+for a new Claude Run record (+3), and unlocks a bow tie (Lv 3), sunglasses (Lv 5) and a crown
+(Lv 10). Hover the critter to see its level.
 
 ## Install
 
-Download the latest build from the **Actions** tab (artifact `notchwin-windows`) or from
-**Releases**:
+Download from [Releases](https://github.com/denisans/notchwin/releases/latest):
 
-- `notchwin-Setup-x.y.z.exe`: installer
-- `notchwin-x.y.z-portable.exe`: run without installing
+- `notchwin-Setup-<version>.exe`: installer
+- `notchwin-<version>-portable.exe`: run without installing
 
-The builds are not code-signed, so Windows SmartScreen may say "Windows protected your PC".
+The builds aren't code-signed yet, so Windows SmartScreen may show "Windows protected your PC".
 Click **More info → Run anyway**.
 
-Right-click the tray icon to turn tabs / the mascot on or off, start with Windows, or quit.
+**Tray menu** (right-click the critter icon near the clock): turn each tab, the critter and its
+sounds on or off, start with Windows, or quit.
 
 ## Privacy
 
-- **Claude tab / mascot** read Claude Code's own files in `%USERPROFILE%\.claude` (transcripts and
-  live session status) and, for desktop sessions, `%APPDATA%\Claude\claude-code-sessions`.
+- **Claude tab and critter** read Claude Code's own files: transcripts and live session status
+  in `%USERPROFILE%\.claude`, and `%APPDATA%\Claude\claude-code-sessions` for desktop sessions.
   Nothing is sent anywhere.
 - **Clipboard history** stays on this PC (`%APPDATA%\notchwin\clipboard.json`). Copies that
-  password managers mark as private (`ExcludeClipboardContentFromMonitorProcessing`,
-  `CanIncludeInClipboardHistory`) are never recorded. Turn the Clip tab off in the tray menu to
+  password managers mark as private are never recorded. Turn the Clip tab off in the tray menu to
   stop recording.
-- **Speed test** downloads from / uploads to `speed.cloudflare.com` only when you click it.
+- **Speed test** talks to `speed.cloudflare.com`, only when you click it.
 
 ## Develop
 
 ```bash
 npm install
-npm start          # runs on Windows, and also on macOS for UI work
-npm run dist       # Windows installer + portable exe (run on Windows)
+npm start             # runs on Windows (and on macOS for UI work)
+npm run screenshots   # regenerates docs/screenshots with sample data
+npm run dist          # installer + portable exe (on Windows)
 ```
 
-`NOTCHWIN_SNAPSHOT=<folder> npm start` saves a PNG of the closed pill and of every tab, then quits.
+Every push builds the Windows app in GitHub Actions; pushing a `v*` tag attaches the `.exe`
+files to a release.
 
 ## Notes
 
 Not affiliated with or endorsed by Anthropic. "Claude" and "Claude Code" are trademarks of
-Anthropic; the critter is fan art of the Claude Code mascot.
+Anthropic; the critter is fan art of the Claude Code mascot. Screenshots use sample data.
 
-License: MIT
+License: [MIT](LICENSE)
